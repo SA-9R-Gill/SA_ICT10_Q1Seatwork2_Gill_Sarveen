@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Duo Brew - Menu</title>
+    <style>
+        <style>
+    body {
+        background: linear-gradient(135deg, #7b1fa2 0%, #b71c1c 100%);
+        font-family: 'Poppins', sans-serif;
+        min-height: 100vh;
+        padding: 60px 0;
+        color: #2c2c2c;
+        line-height: 1.6;
+    }
+
+    /* Header / Title */
+    .header {
+        background: linear-gradient(to right, #d32f2f, #7b1fa2);
+        color: #fff;
+        padding: 35px;
+        border-radius: 20px;
+        margin-bottom: 50px;
+        text-align: center;
+        box-shadow: 0px 10px 40px rgba(0,0,0,0.4);
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    .header::after {
+        content: "";
+        position: absolute;
+        top: 0; left: -100%;
+        width: 200%; height: 100%;
+        background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+        transform: skewX(-25deg);
+        transition: left 0.75s ease;
+    }
+    .header:hover::after {
+        left: 100%;
+    }
+    .header:hover {
+        transform: translateY(-6px);
+        box-shadow: 0px 15px 45px rgba(0,0,0,0.5);
+    }
+
+    /* Menu Card */
+    .menu-card {
+        background: #fff;
+        border-radius: 22px;
+        box-shadow: 0px 8px 30px rgba(0,0,0,0.2);
+        overflow: hidden;
+        padding: 25px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+    }
+    .menu-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0px 15px 40px rgba(0,0,0,0.3);
+    }
+    .menu-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 22px;
+        padding: 2px;
+        background: linear-gradient(135deg, #ff9800, #e91e63);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, 
+                       linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    .menu-card:hover::before {
+        opacity: 1;
+    }
+
+    /* Table */
+    .table {
+        margin-bottom: 0;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+    th {
+        background: linear-gradient(135deg, #ff9800, #e91e63);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, 
+                       linear-gradient(#fff 0 0);
+        color: #fff;
+        font-size: 1.1rem;
+        padding: 16px !important;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+    td {
+        padding: 14px !important;
+        font-size: 1rem;
+        border-bottom: 1px solid #eee;
+    }
+    .price {
+        font-weight: 700;
+        color: #e65100;
+    }
+    .table-hover tbody tr:hover {
+        background: #fff8f0;
+        transition: background 0.3s ease;
+    }
+
+    /* Opening Hours Section */
+    .opening-hours {
+        background: linear-gradient(to right, #d32f2f, #7b1fa2);
+        color: #ffffff;
+        padding: 20px;
+        border-radius: 14px;
+        margin-top: 30px;
+        text-align: center;
+        font-style: italic;
+        box-shadow: 0px 6px 16px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+    .opening-hours:hover {
+        transform: scale(1.03);
+    }
+
+    /* Allergen Badges */
+    .allergens {
+        margin-top: 18px;
+        font-size: 0.9rem;
+        color: #5d4037;
+    }
+    .allergen-badge {
+        margin-right: 6px;
+        background: #ffe0e0;
+        color: #c62828;
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 14px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        transition: background 0.3s ease, transform 0.2s ease;
+        display: inline-block;
+    }
+    .allergen-badge:hover {
+        background: #ffcccc;
+        transform: scale(1.1);
+    }
+
+    /* Icon */
+    .restaurant-icon {
+        font-size: 3.5rem;
+        margin-bottom: 14px;
+        color: #cccccc;
+        text-shadow: 0 4px 8px rgba(0,0,0,0.25);
+    }
+
+    /* Custom Badge */
+    .badge.bg-primary {
+        background: linear-gradient(135deg, #ef5350, #f57c00) !important;
+        color: #fff !important;
+        font-size: 1rem;
+        padding: 9px 16px;
+        border-radius: 22px;
+        box-shadow: 0px 6px 18px rgba(28, 1, 1, 0.25);
+    }
+
+    /* Container spacing */
+    .container {
+        margin-top: 70px;
+        margin-bottom: 70px;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <div class="header text-center">
+            <i class="fas fa-utensils restaurant-icon"></i>
+            <div id="Name" class="display-4 fw-bold"></div>
+            <div id="owner" class="fs-5 mt-2"></div>
+            <div id="year" class="fs-6"></div>
+        </div>
+       
+        <div class="menu-card">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th id="_title" colspan="2"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>Product Name</b></td>
+                        <td><b>Price (₱)</td></b>
+                    </tr>
+                    <tr>
+                        <td id="prd1"></td>
+                        <td id="p1" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prd2"></td>
+                        <td id="p2" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prd3"></td>
+                        <td id="p3" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prd6"></td>
+                        <td id="p6" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prd8"></td>
+                        <td id="p8" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prd7"></td>
+                        <td id="p7" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prd9"></td>
+                        <td id="p9" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prd10"></td>
+                        <td id="p10" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prd4"></td>
+                        <td id="p4" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prd5"></td>
+                        <td id="p5" class="price"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+       
+        <div class="opening-hours">
+            <i class="fas fa-clock me-2"></i>
+            <span id="openingHours"></span>
+        </div>
+       
+        <div class="text-center mt-4">
+            <span id="orderType" class="badge bg-primary"></span>
+        </div>
+    </div>
+   
+    <script type="py" src="main.py"></script>
+</body>
+</html>
